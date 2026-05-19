@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Snake</title>
+    <!-- Google Fonts: Outfit -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-container">
+      <!-- HUD for Score and Level during gameplay -->
+      <div id="hud" class="hidden">
+        <div class="hud-element">SCORE: <span id="score-display">0</span></div>
+        <div class="hud-element">LEVEL: <span id="level-display">1</span></div>
+      </div>
+
+      <!-- HTML5 Canvas for the game board -->
+      <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+      <!-- UI Overlays (Glassmorphism Panels) -->
+      <div id="ui-layer" class="glass-panel">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+          <h1 class="glitch" data-text="CYBER SNAKE">CYBER SNAKE</h1>
+          <div class="button-group">
+            <button id="start-btn" class="neon-btn">INITIALIZE</button>
+            <button id="leaderboard-btn" class="neon-btn alt">
+              LEADERBOARD
+            </button>
+          </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen hidden">
+          <h1 class="glitch" data-text="SYSTEM FAILURE">SYSTEM FAILURE</h1>
+          <div class="stats-panel">
+            <h2>
+              FINAL SCORE: <span id="final-score" class="neon-text">0</span>
+            </h2>
+          </div>
+          <div class="input-group">
+            <input
+              type="text"
+              id="player-name"
+              placeholder="ENTER CALLSIGN"
+              maxlength="10"
+              autocomplete="off"
+            />
+          </div>
+          <div class="button-group">
+            <button id="save-score-btn" class="neon-btn">SAVE DATA</button>
+            <button id="restart-btn" class="neon-btn alt">REBOOT</button>
+          </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen hidden">
+          <h2 class="glitch" data-text="TOP OPERATIVES">TOP OPERATIVES</h2>
+          <ul id="leaderboard-list">
+            <!-- Dynamically populated via JavaScript -->
+          </ul>
+          <div class="button-group">
+            <button id="back-btn" class="neon-btn">RETURN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
