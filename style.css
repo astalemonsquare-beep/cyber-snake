@@ -1,0 +1,243 @@
+/* CSS Variables for Neon/Cyberpunk Theme */
+:root {
+    --bg-color: #050508;
+    --grid-color: rgba(0, 255, 255, 0.05);
+    --neon-cyan: #0ff;
+    --neon-pink: #f0f;
+    --neon-yellow: #ffea00;
+    --glass-bg: rgba(10, 15, 25, 0.7);
+    --glass-border: rgba(0, 255, 255, 0.2);
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: #fff;
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    background-image: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 30px 30px; /* Background Grid */
+}
+
+/* Container positioning */
+#game-container {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2), 0 0 50px rgba(255, 0, 255, 0.1);
+    border: 2px solid var(--neon-cyan);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    background-color: #000;
+}
+
+/* Heads Up Display (HUD) */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 5;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Glassmorphism UI Layer */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    border: 1px solid var(--glass-border);
+}
+
+/* Screens */
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Glitch Text Effect */
+.glitch {
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    position: relative;
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-pink);
+    margin-bottom: 2rem;
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--neon-pink);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--neon-cyan);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 44px, 0); }
+    20% { clip: rect(65px, 9999px, 86px, 0); }
+    40% { clip: rect(110px, 9999px, 122px, 0); }
+    60% { clip: rect(15px, 9999px, 76px, 0); }
+    80% { clip: rect(85px, 9999px, 11px, 0); }
+    100% { clip: rect(43px, 9999px, 98px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    20% { clip: rect(3px, 9999px, 44px, 0); }
+    40% { clip: rect(44px, 9999px, 86px, 0); }
+    60% { clip: rect(86px, 9999px, 12px, 0); }
+    80% { clip: rect(12px, 9999px, 111px, 0); }
+    100% { clip: rect(111px, 9999px, 66px, 0); }
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 250px;
+}
+
+.neon-btn {
+    background: transparent;
+    color: var(--neon-cyan);
+    font-family: var(--font-main);
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 12px 20px;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.neon-btn:hover {
+    background: var(--neon-cyan);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+    text-shadow: none;
+}
+
+.neon-btn.alt {
+    color: var(--neon-pink);
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.2), inset 0 0 10px rgba(255, 0, 255, 0.1);
+}
+
+.neon-btn.alt:hover {
+    background: var(--neon-pink);
+    box-shadow: 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+}
+
+/* Input Fields */
+.input-group {
+    margin: 20px 0;
+}
+
+input[type="text"] {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--neon-cyan);
+    color: #fff;
+    padding: 12px;
+    font-family: var(--font-main);
+    font-size: 1.2rem;
+    text-align: center;
+    width: 250px;
+    outline: none;
+    box-shadow: inset 0 0 5px var(--neon-cyan);
+}
+
+input[type="text"]:focus {
+    box-shadow: inset 0 0 10px var(--neon-cyan), 0 0 10px var(--neon-cyan);
+}
+
+/* Leaderboard List */
+#leaderboard-list {
+    list-style: none;
+    width: 80%;
+    margin-bottom: 2rem;
+}
+
+#leaderboard-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--neon-yellow);
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+#leaderboard-list li:nth-child(1) { border-color: var(--neon-cyan); font-weight: 700;}
+#leaderboard-list li:nth-child(2) { border-color: var(--neon-pink); }
+
+.neon-text {
+    color: var(--neon-yellow);
+    text-shadow: 0 0 10px var(--neon-yellow);
+}
